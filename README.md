@@ -1,26 +1,25 @@
-# SKOPE — Target Footprinting & Intelligence Engine
+# SKOPE by 0sn1s.in — Target Footprinting & Intelligence Engine
 
-SKOPE is a personal, non-commercial target-footprinting and intelligence utility. The desktop application runs locally on the user's computer. The updated SKOPE experience is available through the author's website:
+SKOPE is a personal, non-commercial target-footprinting and intelligence utility. The desktop application runs locally on the user's computer. The updated SKOPE experience is also available through the author's website:
 
 **[Visit 0sn1s.in](https://0sn1s.in)**
 
-The website provides the updated SKOPE experience. This GitHub repository preserves the desktop application source and its development/build references; it is not the hosting platform for the updated website experience.
-
 ## Desktop application
 
+- **Brand:** SKOPE by 0sn1s.in
 - **Primary desktop source:** `skope-v7.py` (SKOPE v7.0)
 - **Interface:** Python Tkinter
-- **Functions in the desktop source:** WHOIS with RDAP fallback, DNS record lookups, passive subdomain discovery from external sources, DNS resolution, web-server/header inspection, optional BuiltWith technology lookup, IP/RDAP information, and HTML/CSV output.
-- **Optional API key:** BuiltWith key, entered at runtime.
+- **Functions:** WHOIS with RDAP fallback, DNS record lookups, passive subdomain discovery from external sources, DNS resolution, web-server/header inspection, optional BuiltWith technology lookup, IP/RDAP information, and HTML/CSV output.
+- **Branding:** Application title, header byline, Help > About, report heading and website link.
 
-## Tested desktop builds
+## Desktop builds
 
-The author has tested the supplied Windows and Linux executables and confirmed that they launch and work.
+The author previously tested the supplied Windows and Linux executables. The branding refresh updates the Python source; new branded executable builds still need to be produced and functionally tested on their respective target operating systems before replacing or publishing those binaries.
 
-- **Windows:** SKOPE-Engine.exe
-- **Linux:** SKOPE-Engine-Linux
+- Windows target: `SKOPE-Engine.exe`
+- Linux target: `SKOPE-Engine-Linux`
 
-Download the platform-specific files from the [GitHub Releases](https://github.com/raghavendrakumarvs/SKOPE-ENGINE/releases) page when a release is available. Each release should identify platform, architecture, version, build date, and SHA-256 checksum.
+Use the [GitHub Releases](https://github.com/raghavendrakumarvs/SKOPE-ENGINE/releases) page for versioned, validated builds when available.
 
 ## Run the desktop source
 
@@ -37,15 +36,15 @@ The desktop application runs locally but is not fully offline. Its current sourc
 
 ## Repository contents
 
-- `skope-v7.py` — primary desktop source baseline.
-- `skope-web.py` — historical Streamlit implementation retained for reference, not the current delivery direction.
+- `skope-v7.py` — primary branded desktop source.
+- `skope-web.py` — historical Streamlit implementation retained for reference.
 - `requirements-desktop.txt` — dependencies for the Tkinter source.
 - `requirements-web.txt` — dependencies for the historical Streamlit source.
-- `docs/` — usage, build and security notes.
+- `docs/` — usage, build, security and branding notes.
 
 ## Project status
 
-The desktop executables have been tested by the author. This is not a formal certification or a guarantee of compatibility with every operating system or target environment. The repository documents the desktop code path; the updated SKOPE experience is available at [0sn1s.in](https://0sn1s.in).
+The desktop source branding refresh does not constitute a new binary release or formal certification. Validate builds on each target operating system before distribution.
 
 ## Licence
 
