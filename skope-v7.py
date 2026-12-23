@@ -38,9 +38,10 @@ COMMON_PORTS = {
 class SkopeGUI:
     def __init__(self, root):
         self.root = root
-        self.root.title("SKOPE v7.0 - Target Intelligence Engine")
+        self.root.title("SKOPE by 0sn1s.in | v7.0 - Target Intelligence Engine")
         self.root.geometry("950x720")
         self.root.configure(bg="#0f172a")
+        self._build_brand_menu()
         
         # Base font scale factor tracker
         self.current_font_size = 11
@@ -58,6 +59,17 @@ class SkopeGUI:
         self.build_ui()
         self.apply_font_scale()
         
+    def _build_brand_menu(self):
+        menu_bar = tk.Menu(self.root)
+        help_menu = tk.Menu(menu_bar, tearoff=0)
+        help_menu.add_command(label="About SKOPE", command=self.show_about)
+        help_menu.add_command(label="Visit 0sn1s.in", command=lambda: webbrowser.open("https://0sn1s.in"))
+        menu_bar.add_cascade(label="Help", menu=help_menu)
+        self.root.config(menu=menu_bar)
+
+    def show_about(self):
+        messagebox.showinfo("About SKOPE", "SKOPE by 0sn1s.in\\nVersion 7.0 — Desktop Edition\\n\\nTarget Footprinting & Intelligence Engine\\nWebsite: https://0sn1s.in")
+
     def build_ui(self):
         # Header Panel
         self.header_frame = ttk.Frame(self.root, style="Header.TFrame", padding=10)
@@ -66,7 +78,7 @@ class SkopeGUI:
         self.title_label = tk.Label(self.header_frame, text="SKOPE // TARGET FOOTPRINTING ENGINE", bg="#1e293b", fg="#38bdf8", font=("Courier", 18, "bold"))
         self.title_label.grid(row=0, column=0, sticky="w")
         
-        self.author_label = tk.Label(self.header_frame, text="Authored by Raghu67", bg="#1e293b", fg="#94a3b8", font=("Segoe UI", 9, "italic"))
+        self.author_label = tk.Label(self.header_frame, text="by 0sn1s.in  |  Target Footprinting & Intelligence", bg="#1e293b", fg="#94a3b8", font=("Segoe UI", 9, "italic"))
         self.author_label.grid(row=1, column=0, sticky="w")
 
         # Font Sizing / Zoom Controller Layout
@@ -423,7 +435,7 @@ class SkopeGUI:
         </head>
         <body>
             <div class="container">
-                <h1>SKOPE Intelligence Dashboard</h1>
+                <h1>SKOPE by 0sn1s.in — Intelligence Dashboard</h1>
                 <p><strong>Target:</strong> {recon_data['target']} | <strong>Executed:</strong> {recon_data['timestamp']}</p>
                 <div class="grid">
                     <div class="card">
