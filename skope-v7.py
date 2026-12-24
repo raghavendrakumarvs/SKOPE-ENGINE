@@ -9,11 +9,31 @@ import csv
 import concurrent.futures
 import threading
 import os
+import sys
 import webbrowser
 from datetime import datetime
 import tkinter as tk
+import ctypes
 
 APP_ICON_PNG = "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"
+
+def _load_private_inter_font():
+    """Load the bundled Inter variable font privately for this process on Windows."""
+    if os.name != "nt":
+        return False
+    base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    font_path = os.path.join(base_dir, "assets", "fonts", "Inter.ttf")
+    if not os.path.isfile(font_path):
+        return False
+    try:
+        # FR_PRIVATE keeps the font available to this app without installing it system-wide.
+        return bool(ctypes.windll.gdi32.AddFontResourceExW(font_path, 0x10, 0))
+    except Exception:
+        return False
+
+
+UI_FONT = "Inter" if _load_private_inter_font() else "Segoe UI"
+
 
 def _make_master_brand_icon(root):
     image = tk.PhotoImage(data=APP_ICON_PNG)
@@ -24,7 +44,7 @@ def _add_master_wordmark(parent):
     frame=tk.Frame(parent,bg="#1e293b")
     frame.grid(row=0,column=2,sticky="e",padx=(8,16))
     for part,color in (("0sn","#F5F7FA"),("1","#00E5FF"),("s.in","#F5F7FA")):
-        tk.Label(frame,text=part,bg="#1e293b",fg=color,font=("Segoe UI",13,"bold")).pack(side="left")
+        tk.Label(frame,text=part,bg="#1e293b",fg=color,font=(UI_FONT,13,"bold")).pack(side="left")
     return frame
 
 
@@ -96,7 +116,7 @@ class SkopeGUI:
         self.title_label = tk.Label(self.header_frame, text="SKOPE // TARGET FOOTPRINTING ENGINE", bg="#1e293b", fg="#38bdf8", font=("Courier", 18, "bold"))
         self.title_label.grid(row=0, column=1, sticky="w")
         
-        self.author_label = tk.Label(self.header_frame, text="by 0sn1s.in  |  Target Footprinting & Intelligence", bg="#1e293b", fg="#94a3b8", font=("Segoe UI", 9, "italic"))
+        self.author_label = tk.Label(self.header_frame, text="by 0sn1s.in  |  Target Footprinting & Intelligence", bg="#1e293b", fg="#94a3b8", font=(UI_FONT, 9, "italic"))
         self.author_label.grid(row=1, column=1, sticky="w")
 
         # 0sn1s.in master wordmark
@@ -105,13 +125,13 @@ class SkopeGUI:
         zoom_frame = tk.Frame(self.header_frame, bg="#1e293b")
         zoom_frame.grid(row=0, column=3, rowspan=2, sticky="e", padx=8)
         
-        zoom_lbl = tk.Label(zoom_frame, text="FONT SIZE ZOOM:", bg="#1e293b", fg="#e2e8f0", font=("Segoe UI", 8, "bold"))
+        zoom_lbl = tk.Label(zoom_frame, text="FONT SIZE ZOOM:", bg="#1e293b", fg="#e2e8f0", font=(UI_FONT, 8, "bold"))
         zoom_lbl.pack(side="left", padx=5)
         
-        zoom_out_btn = tk.Button(zoom_frame, text=" A- ", bg="#334155", fg="#e2e8f0", font=("Segoe UI", 9, "bold"), bd=0, padx=5, command=self.zoom_out)
+        zoom_out_btn = tk.Button(zoom_frame, text=" A- ", bg="#334155", fg="#e2e8f0", font=(UI_FONT, 9, "bold"), bd=0, padx=5, command=self.zoom_out)
         zoom_out_btn.pack(side="left", padx=2)
         
-        zoom_in_btn = tk.Button(zoom_frame, text=" A+ ", bg="#38bdf8", fg="#0f172a", font=("Segoe UI", 9, "bold"), bd=0, padx=5, command=self.zoom_in)
+        zoom_in_btn = tk.Button(zoom_frame, text=" A+ ", bg="#38bdf8", fg="#0f172a", font=(UI_FONT, 9, "bold"), bd=0, padx=5, command=self.zoom_in)
         zoom_in_btn.pack(side="left", padx=2)
         
         self.header_frame.columnconfigure(1, weight=1)
@@ -159,17 +179,17 @@ class SkopeGUI:
 
     def apply_font_scale(self):
         base_sz = self.current_font_size
-        self.style.configure("TLabel", font=("Segoe UI", base_sz, "bold"))
+        self.style.configure("TLabel", font=(UI_FONT, base_sz, "bold"))
         self.title_label.configure(font=("Courier", int(base_sz * 1.6), "bold"))
-        self.author_label.configure(font=("Segoe UI", int(base_sz * 0.8), "italic"))
-        self.lbl_target.configure(font=("Segoe UI", base_sz, "bold"))
-        self.lbl_key.configure(font=("Segoe UI", base_sz, "bold"))
-        self.domain_entry.configure(font=("Segoe UI", base_sz))
-        self.key_entry.configure(font=("Segoe UI", base_sz))
-        self.scan_btn.configure(font=("Segoe UI", base_sz, "bold"))
+        self.author_label.configure(font=(UI_FONT, int(base_sz * 0.8), "italic"))
+        self.lbl_target.configure(font=(UI_FONT, base_sz, "bold"))
+        self.lbl_key.configure(font=(UI_FONT, base_sz, "bold"))
+        self.domain_entry.configure(font=(UI_FONT, base_sz))
+        self.key_entry.configure(font=(UI_FONT, base_sz))
+        self.scan_btn.configure(font=(UI_FONT, base_sz, "bold"))
         self.terminal.configure(font=("Courier", base_sz))
-        self.view_html_btn.configure(font=("Segoe UI", base_sz, "bold"))
-        self.open_csv_btn.configure(font=("Segoe UI", base_sz, "bold"))
+        self.view_html_btn.configure(font=(UI_FONT, base_sz, "bold"))
+        self.open_csv_btn.configure(font=(UI_FONT, base_sz, "bold"))
         
     def zoom_in(self):
         if self.current_font_size < 28:
