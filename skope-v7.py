@@ -116,7 +116,7 @@ class SkopeGUI:
         self.title_label = tk.Label(self.header_frame, text="SKOPE // TARGET FOOTPRINTING ENGINE", bg="#1e293b", fg="#38bdf8", font=("Courier", 18, "bold"))
         self.title_label.grid(row=0, column=1, sticky="w")
         
-        self.author_label = tk.Label(self.header_frame, text="by 0sn1s.in  |  Target Footprinting & Intelligence", bg="#1e293b", fg="#94a3b8", font=("Segoe UI", 9, "italic"))
+        self.author_label = tk.Label(self.header_frame, text="by 0sn1s.in  |  Target Footprinting & Intelligence", bg="#1e293b", fg="#94a3b8", font=(UI_FONT, 9, "italic"))
         self.author_label.grid(row=1, column=1, sticky="w")
 
         # 0sn1s.in master wordmark
@@ -125,13 +125,13 @@ class SkopeGUI:
         zoom_frame = tk.Frame(self.header_frame, bg="#1e293b")
         zoom_frame.grid(row=0, column=3, rowspan=2, sticky="e", padx=8)
         
-        zoom_lbl = tk.Label(zoom_frame, text="FONT SIZE ZOOM:", bg="#1e293b", fg="#e2e8f0", font=("Segoe UI", 8, "bold"))
+        zoom_lbl = tk.Label(zoom_frame, text="FONT SIZE ZOOM:", bg="#1e293b", fg="#e2e8f0", font=(UI_FONT, 8, "bold"))
         zoom_lbl.pack(side="left", padx=5)
         
-        zoom_out_btn = tk.Button(zoom_frame, text=" A- ", bg="#334155", fg="#e2e8f0", font=("Segoe UI", 9, "bold"), bd=0, padx=5, command=self.zoom_out)
+        zoom_out_btn = tk.Button(zoom_frame, text=" A- ", bg="#334155", fg="#e2e8f0", font=(UI_FONT, 9, "bold"), bd=0, padx=5, command=self.zoom_out)
         zoom_out_btn.pack(side="left", padx=2)
         
-        zoom_in_btn = tk.Button(zoom_frame, text=" A+ ", bg="#38bdf8", fg="#0f172a", font=("Segoe UI", 9, "bold"), bd=0, padx=5, command=self.zoom_in)
+        zoom_in_btn = tk.Button(zoom_frame, text=" A+ ", bg="#38bdf8", fg="#0f172a", font=(UI_FONT, 9, "bold"), bd=0, padx=5, command=self.zoom_in)
         zoom_in_btn.pack(side="left", padx=2)
         
         self.header_frame.columnconfigure(1, weight=1)
@@ -179,17 +179,17 @@ class SkopeGUI:
 
     def apply_font_scale(self):
         base_sz = self.current_font_size
-        self.style.configure("TLabel", font=("Segoe UI", base_sz, "bold"))
+        self.style.configure("TLabel", font=(UI_FONT, base_sz, "bold"))
         self.title_label.configure(font=("Courier", int(base_sz * 1.6), "bold"))
-        self.author_label.configure(font=("Segoe UI", int(base_sz * 0.8), "italic"))
-        self.lbl_target.configure(font=("Segoe UI", base_sz, "bold"))
-        self.lbl_key.configure(font=("Segoe UI", base_sz, "bold"))
-        self.domain_entry.configure(font=("Segoe UI", base_sz))
-        self.key_entry.configure(font=("Segoe UI", base_sz))
-        self.scan_btn.configure(font=("Segoe UI", base_sz, "bold"))
+        self.author_label.configure(font=(UI_FONT, int(base_sz * 0.8), "italic"))
+        self.lbl_target.configure(font=(UI_FONT, base_sz, "bold"))
+        self.lbl_key.configure(font=(UI_FONT, base_sz, "bold"))
+        self.domain_entry.configure(font=(UI_FONT, base_sz))
+        self.key_entry.configure(font=(UI_FONT, base_sz))
+        self.scan_btn.configure(font=(UI_FONT, base_sz, "bold"))
         self.terminal.configure(font=("Courier", base_sz))
-        self.view_html_btn.configure(font=("Segoe UI", base_sz, "bold"))
-        self.open_csv_btn.configure(font=("Segoe UI", base_sz, "bold"))
+        self.view_html_btn.configure(font=(UI_FONT, base_sz, "bold"))
+        self.open_csv_btn.configure(font=(UI_FONT, base_sz, "bold"))
         
     def zoom_in(self):
         if self.current_font_size < 28:
