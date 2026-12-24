@@ -10,7 +10,7 @@ SKOPE is a personal, non-commercial target-footprinting and intelligence utility
 - **Primary desktop source:** `skope-v7.py` (SKOPE v7.0)
 - **Interface:** Python Tkinter
 - **Functions:** WHOIS with RDAP fallback, DNS record lookups, passive subdomain discovery from external sources, DNS resolution, web-server/header inspection, optional BuiltWith technology lookup, IP/RDAP information, and HTML/CSV output.
-- **Branding:** Application title, header byline, Help > About, report heading and website link.
+- **Branding:** Master-system SKOPE app mark in the window and header, 0sn1s.in wordmark in the header, plus reusable SVG assets under `assets/branding/`.
 
 ## Desktop builds
 
