@@ -12,6 +12,47 @@ import os
 import webbrowser
 from datetime import datetime
 import tkinter as tk
+
+def _make_master_brand_icon(root, app_name):
+    """Render the supplied application mark as a Tk PhotoImage."""
+    image = tk.PhotoImage(width=64, height=64)
+    image.put("#0B1220", to=(0, 0, 64, 64))
+    def line(x0, y0, x1, y1, color, width=2):
+        steps = max(abs(x1-x0), abs(y1-y0), 1)
+        for i in range(steps + 1):
+            x, y = round(x0+(x1-x0)*i/steps), round(y0+(y1-y0)*i/steps)
+            for dx in range(-width//2, width//2+1):
+                for dy in range(-width//2, width//2+1):
+                    if 0 <= x+dx < 64 and 0 <= y+dy < 64:
+                        image.put(color, (x+dx, y+dy))
+    def circle(cx, cy, radius, color, width=2, fill=False):
+        inner = max(0, radius-width)
+        for y in range(max(0,cy-radius), min(64,cy+radius+1)):
+            for x in range(max(0,cx-radius), min(64,cx+radius+1)):
+                d2=(x-cx)**2+(y-cy)**2
+                if d2 <= radius**2 and (fill or d2 >= inner**2):
+                    image.put(color,(x,y))
+    c="#00E5FF"
+    for x,y,sx,sy in ((14,14,1,1),(50,14,-1,1),(14,50,1,-1),(50,50,-1,-1)):
+        line(x,y,x+sx*7,y,c,2); line(x,y,x,y+sy*7,c,2)
+    if app_name == "netprobe":
+        line(32,22,18,43,c,3); line(32,22,46,43,c,3); line(18,43,46,43,c,3)
+        circle(32,19,5,"#F5F7FA",2); circle(16,46,5,"#F5F7FA",2); circle(48,46,5,"#F5F7FA",2)
+    else:
+        circle(32,32,17,c,2); circle(32,32,9,"#F5F7FA",2); circle(32,32,2,c,2,True)
+        line(32,13,32,20,c,2); line(32,44,32,51,c,2)
+        line(13,32,20,32,c,2); line(44,32,51,32,c,2)
+    root.iconphoto(True,image)
+    return image
+
+def _add_master_wordmark(parent):
+    frame=tk.Frame(parent,bg="#1e293b")
+    frame.grid(row=0,column=2,sticky="e",padx=(8,16))
+    for part,color in (("0sn","#F5F7FA"),("1","#00E5FF"),("s.in","#F5F7FA")):
+        tk.Label(frame,text=part,bg="#1e293b",fg=color,font=("Segoe UI",13,"bold")).pack(side="left")
+    return frame
+
+
 from tkinter import ttk, messagebox, scrolledtext
 
 # Global Data Model
@@ -41,6 +82,7 @@ class SkopeGUI:
         self.root.title("SKOPE by 0sn1s.in | v7.0 - Target Intelligence Engine")
         self.root.geometry("950x720")
         self.root.configure(bg="#0f172a")
+        self.app_icon = _make_master_brand_icon(self.root, "skope")
         self._build_brand_menu()
         
         # Base font scale factor tracker
@@ -74,16 +116,19 @@ class SkopeGUI:
         # Header Panel
         self.header_frame = ttk.Frame(self.root, style="Header.TFrame", padding=10)
         self.header_frame.pack(fill="x", side="top")
+        tk.Label(self.header_frame,image=self.app_icon,bg="#1e293b").grid(row=0,column=0,rowspan=2,padx=(2,12))
         
         self.title_label = tk.Label(self.header_frame, text="SKOPE // TARGET FOOTPRINTING ENGINE", bg="#1e293b", fg="#38bdf8", font=("Courier", 18, "bold"))
-        self.title_label.grid(row=0, column=0, sticky="w")
+        self.title_label.grid(row=0, column=1, sticky="w")
         
         self.author_label = tk.Label(self.header_frame, text="by 0sn1s.in  |  Target Footprinting & Intelligence", bg="#1e293b", fg="#94a3b8", font=("Segoe UI", 9, "italic"))
-        self.author_label.grid(row=1, column=0, sticky="w")
+        self.author_label.grid(row=1, column=1, sticky="w")
 
+        # 0sn1s.in master wordmark
+        _add_master_wordmark(self.header_frame)
         # Font Sizing / Zoom Controller Layout
         zoom_frame = tk.Frame(self.header_frame, bg="#1e293b")
-        zoom_frame.grid(row=0, column=1, rowspan=2, sticky="e", padx=20)
+        zoom_frame.grid(row=0, column=3, rowspan=2, sticky="e", padx=8)
         
         zoom_lbl = tk.Label(zoom_frame, text="FONT SIZE ZOOM:", bg="#1e293b", fg="#e2e8f0", font=("Segoe UI", 8, "bold"))
         zoom_lbl.pack(side="left", padx=5)
@@ -94,7 +139,7 @@ class SkopeGUI:
         zoom_in_btn = tk.Button(zoom_frame, text=" A+ ", bg="#38bdf8", fg="#0f172a", font=("Segoe UI", 9, "bold"), bd=0, padx=5, command=self.zoom_in)
         zoom_in_btn.pack(side="left", padx=2)
         
-        self.header_frame.columnconfigure(0, weight=1)
+        self.header_frame.columnconfigure(1, weight=1)
 
         # Control Panel Wrapper
         self.control_frame = ttk.Frame(self.root, style="Control.TFrame", padding=15)
